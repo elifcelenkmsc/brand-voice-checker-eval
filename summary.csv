@@ -1,0 +1,4 @@
+model,accuracy %,lowest run %,highest run %,consistency %,missed risks,over-escalations,other errors,no answer
+Claude,88.9,88.9,88.9,94.4,0,4,2,0
+GPT,94.4,94.4,94.4,100.0,0,3,0,0
+Gemini,94.4,94.4,94.4,100.0,0,3,0,0
