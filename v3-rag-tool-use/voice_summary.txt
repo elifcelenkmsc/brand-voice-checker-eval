@@ -1,0 +1,34 @@
+MONZO VOICE SUMMARY (paraphrase of Monzo's public writing principles, for testing only)
+
+Three principles
+1. Straightforward kindness: clear, inclusive writing that puts the reader first and makes complicated money topics simple. Applies to everything.
+2. Everyday magic: small moments of delight in ordinary money experiences, using vivid, specific words. Mainly brand and marketing writing.
+3. Warm wit: light, kind humour that includes the reader and never targets them. Used sparingly, mostly in brand and marketing writing.
+
+How the writing should sound
+- Reader first: open with what the reader most needs to know and how it affects them, then give reasons.
+- Plain, everyday words. Starting a sentence with "but", "and", "so" or "because" is fine.
+- Active voice: make it clear who is doing what, especially who is responsible.
+- No unexplained jargon, financial terms or acronyms.
+- Inclusive: no gendered, ableist or exclusionary language.
+- Serious without being formal.
+
+What to avoid
+- Empty adjectives and copywriter cliches that could belong to any brand
+- Literal "magic" references and tired puns
+- Obscure cultural references
+- Jokes about customers' spending or money worries
+
+Tone by situation
+- Bad news: impact on the reader first, reasons second, warm and simple.
+- Monzo at fault: apologise once, sincerely, take responsibility, focus on the fix.
+- Monzo not at fault: no apology.
+- Money difficulties: handle with care, never make light of stress or shame, no humour.
+
+Tone by channel
+- Operational messages, legal text and service notifications (payments, security, account changes, outages): very clear and kind, little magic, no wit.
+- Marketing push notifications (savings nudges, feature news, offers): light warmth and at most one emoji, no jokes about money.
+- Customer service and help content: maximum clarity and kindness, no wit.
+- Marketing emails and web pages: a balance of all three principles.
+- Campaigns and paid social: all three principles strongly present.
+- Organic social: the most room for wit and emoji, still kind.
