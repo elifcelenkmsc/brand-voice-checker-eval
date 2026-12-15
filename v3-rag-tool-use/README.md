@@ -75,8 +75,3 @@ corpus. Reported openly because nothing was dropped silently:
 - The one-page guide fits in a prompt, so this says nothing about retrieval over a large guide.
 - `scan_risk_terms` misreads routine timings such as "straight away" as a balance promise
   (item 2). It was left unchanged so the designs stay comparable.
-
-## Not covered
-
-This project uses plain API tool use. It does not use multi-agent orchestration or an
-orchestration framework such as LangChain, LangGraph, LlamaIndex or Semantic Kernel.
