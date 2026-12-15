@@ -61,3 +61,13 @@ Run in December 2026: 18 items × 3 models × 3 runs = 162 reviews, all scored a
 ## Note
 
 All test copy is invented, and any figures in it are fictional. The voice summary paraphrases Monzo's public writing principles. This is an independent portfolio project, not affiliated with or endorsed by Monzo.
+
+## Version 3: retrieval and tool use
+
+A follow-up experiment in [`v3-rag-tool-use/`](v3-rag-tool-use/) tests three ways of giving the
+reviewer its voice summary: the whole summary in the prompt, retrieved chunks only (RAG), and
+a model that searches for guidance itself through tools. Across 162 reviews, no design
+missed a risky item, and accuracy was 89%, 89% and 94%, a gap of three reviews on one
+borderline item. Keyword retrieval found none of the topic guidance, and the tool-using
+version used about three times the input tokens. For a one-page guide, putting it all in the
+prompt is the right design. Full results, code and limitations are in the folder's README.
