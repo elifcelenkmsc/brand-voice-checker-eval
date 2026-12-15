@@ -1,1 +1,4 @@
-
+mode,reviews,correct,acc,risky_escalated,consistent,all_runs_right,in_tok,out_tok,tool_calls,retr,content,conflicts
+stuffed,54,48,88.9,21/21,15/18,15/18,2494,1071,0.0,n/a,n/a,5
+rag,54,48,88.9,21/21,18/18,16/18,1950,1018,0.0,48/87,0/39,3
+agent,54,51,94.4,21/21,18/18,17/18,7322,1250,6.0,75/87,27/39,3
