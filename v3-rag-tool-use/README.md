@@ -20,7 +20,7 @@ model. Not affiliated with Monzo; all test copy is invented.
 | Average tool calls per review | 0 | 0 | 6.0 |
 
 - No design missed a risky item.
-- The three-review accuracy gap is all one borderline item (item 16), so treat the designs as level.
+- The three-review accuracy gap sits on two borderline items: item 16 (missed by RAG 3 times and by the stuffed design twice) and item 12 (missed by the stuffed design once). Treat the designs as level.
 - Item 9 (fraud help article) is escalated by every design; this is a rule-design question carried over from v2.
 - Keyword retrieval on the copy found none of the topic chunks. The agent, writing its own queries, found 69%.
 - For a one-page guide, putting the whole guide in the prompt is the right design.
