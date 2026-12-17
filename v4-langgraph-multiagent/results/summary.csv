@@ -1,0 +1,2 @@
+mode,reviews,failed,correct,accuracy,risk_recall,missed_risks,consistent_items,avg_llm_calls,avg_tool_calls,avg_input_tokens,gate_overrides,scan_conflicts
+multiagent,54,0,51/54,0.944,21/21,0,18/18,7.17,2.17,11106,0,3
