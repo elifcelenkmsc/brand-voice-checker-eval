@@ -1,8 +1,8 @@
-# Brand Voice Checker v3 and v4: Retrieval, Tool Use and Multi-Agent Orchestration
+# Brand Voice Checker v3 to v5: Retrieval, Tool Use, Multi-Agent Orchestration and Embeddings
 
 ## Summary
 
-None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost.
+None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost, and a LlamaIndex embedding version found more of the guidance without changing accuracy.
 
 ## What I added
 
@@ -58,7 +58,7 @@ My risk-pattern scan flagged a risk word in 11 reviews where the model did not e
 
 ## Version 4: multi-agent orchestration with LangGraph
 
-Splitting the review across four specialist agents matched the single agent on accuracy and cost about 1.7 times as much. I rebuilt the checker as a LangGraph graph. Four specialists (voice, values, risk and disclosure) run in parallel, each applying one section of the review rules. An orchestrator reads their four reports and gives the verdict. A conditional edge sends the review to a human-escalation step if the risk specialist flagged the copy and the orchestrator did not escalate. LangGraph handles the orchestration, and the model calls go through the Anthropic API directly with the version 3 tools. I did not use LangChain, LlamaIndex or Semantic Kernel.
+Splitting the review across four specialist agents matched the single agent on accuracy and cost about 1.7 times as much. I rebuilt the checker as a LangGraph graph. Four specialists (voice, values, risk and disclosure) run in parallel, each applying one section of the review rules. An orchestrator reads their four reports and gives the verdict. A conditional edge sends the review to a human-escalation step if the risk specialist flagged the copy and the orchestrator did not escalate. LangGraph handles the orchestration, and the model calls go through the Anthropic API directly with the version 3 tools. Version 4 does not use LangChain, LlamaIndex or Semantic Kernel. LlamaIndex comes in version 5.
 
 I ran the same 18 items three times each, 54 reviews, on the same model with the same scoring. Costs are measured tokens at list prices of $2 per million input and $10 per million output tokens.
 
@@ -72,6 +72,28 @@ I ran the same 18 items three times each, 54 reviews, on the same model with the
 | Cost of the 54 reviews | $1.47 | $2.57 |
 
 The safety gate fired 0 times in 54 reviews, because the orchestrator escalated every risky item on its own. The only wrong verdicts were on item 9, in all three runs, as in every other design. I did not measure whether the specialists' separate reports make a verdict easier for a person to audit. That is a possible benefit and needs its own test. For this task, one agent with tools is the better design. The code and results are in the `v4-langgraph-multiagent` folder of the GitHub repo.
+
+## Version 5: embedding retrieval with LlamaIndex
+
+Better retrieval found more of the guidance but did not change accuracy. I replaced the keyword retriever with a LlamaIndex vector index over the same 23 chunks, using a small local embedding model (`BAAI/bge-small-en-v1.5`), and left everything else as in version 3. The model calls still go through the Anthropic API directly, and LlamaIndex only does the indexing and retrieval. In a retrieval-only test with no model calls, embeddings found 4 of the 13 topic chunks and keywords found none.
+
+I then ran the same 18 items three times each, 54 reviews, on the same model with the same scoring.
+
+|  | RAG, keyword (v3) | RAG, embeddings (v5) |
+| --- | --- | --- |
+| Correct verdicts | 48/54 (89%) | 48/54 (89%) |
+| Risky items escalated | 21/21 | 21/21 |
+| Items with the same verdict in all 3 runs | 18/18 | 16/18 |
+| Guideline chunks surfaced | 48/87 (55%) | 60/87 (69%) |
+| Topic chunks surfaced | 0/39 | 12/39 (31%) |
+| Average input tokens per review | 1,950 | 2,031 |
+| Cost of the 54 reviews | $0.76 | $0.80 |
+
+Embeddings found the situation guidance, such as apologising when at fault and money worries, and missed the style guidance, such as clichés, jargon and inclusive language. The copy does not describe its own style faults, so searching on the copy does not surface them. Channel guidance still came from routing: without it, embeddings found the right channel chunk for 1 of the 16 items that need one.
+
+Accuracy stayed at 89% and no risky item was missed. The wrong verdicts were item 9 in all three runs, item 16 in two and item 12 in one, the same borderline items as before. Two items gave different verdicts across runs, against none for keyword RAG, which I cannot separate from run-to-run variation.
+
+Retrieval was not what limited the checker, because the risk rules stay in every prompt. The per-review file from this run was lost when the notebook session disconnected, so the numbers come from the printed output, which is saved in the `v5-llamaindex-retrieval` folder of the GitHub repo.
 
 ## Limitations
 
@@ -88,7 +110,7 @@ This is a small exploratory test, and the results show a direction, not proof.
 ## What I would test next
 
 1. A larger guide, such as a full brand book plus past reviewer decisions, where retrieval is needed.
-2. Embedding search against keyword search, to see whether it reaches the topic chunks that word matching missed.
+2. Embedding search on the model's own queries, since embeddings on the raw copy still missed the style guidance.
 3. More runs and a second labeller on item 16, to check whether the agent's advantage is real.
 4. A fix for the scanner's timing false alarm, then a rerun of the agent.
 5. A tool that re-reads the rewrite for any claim the review has just flagged, the failure seen on item 10 in version 2.
