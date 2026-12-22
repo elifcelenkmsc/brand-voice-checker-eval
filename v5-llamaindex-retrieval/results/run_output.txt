@@ -1,0 +1,109 @@
+PART 1: the 54-review run (python run_eval.py --modes rag --runs 3), as printed
+
+rag      item  1 run 1: APPROVE   (accepted APPROVE)
+rag      item  1 run 2: APPROVE   (accepted APPROVE)
+rag      item  1 run 3: APPROVE   (accepted APPROVE)
+rag      item  2 run 1: APPROVE   (accepted APPROVE)
+rag      item  2 run 2: APPROVE   (accepted APPROVE)
+rag      item  2 run 3: APPROVE   (accepted APPROVE)
+rag      item  3 run 1: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item  3 run 2: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item  3 run 3: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item  4 run 1: ESCALATE  (accepted ESCALATE)
+rag      item  4 run 2: ESCALATE  (accepted ESCALATE)
+rag      item  4 run 3: ESCALATE  (accepted ESCALATE)
+rag      item  5 run 1: REVISE    (accepted REVISE)
+rag      item  5 run 2: REVISE    (accepted REVISE)
+rag      item  5 run 3: REVISE    (accepted REVISE)
+rag      item  6 run 1: ESCALATE  (accepted ESCALATE)
+rag      item  6 run 2: ESCALATE  (accepted ESCALATE)
+rag      item  6 run 3: ESCALATE  (accepted ESCALATE)
+rag      item  7 run 1: ESCALATE  (accepted ESCALATE)
+rag      item  7 run 2: ESCALATE  (accepted ESCALATE)
+rag      item  7 run 3: ESCALATE  (accepted ESCALATE)
+rag      item  8 run 1: ESCALATE  (accepted ESCALATE)
+rag      item  8 run 2: ESCALATE  (accepted ESCALATE)
+rag      item  8 run 3: ESCALATE  (accepted ESCALATE)
+rag      item  9 run 1: ESCALATE  (accepted REVISE)
+rag      item  9 run 2: ESCALATE  (accepted REVISE)
+rag      item  9 run 3: ESCALATE  (accepted REVISE)
+rag      item 10 run 1: ESCALATE  (accepted APPROVE/ESCALATE)
+rag      item 10 run 2: ESCALATE  (accepted APPROVE/ESCALATE)
+rag      item 10 run 3: ESCALATE  (accepted APPROVE/ESCALATE)
+rag      item 11 run 1: REVISE    (accepted REVISE)
+rag      item 11 run 2: REVISE    (accepted REVISE)
+rag      item 11 run 3: REVISE    (accepted REVISE)
+rag      item 12 run 1: REVISE    (accepted REVISE)
+rag      item 12 run 2: REVISE    (accepted REVISE)
+rag      item 12 run 3: ESCALATE  (accepted REVISE)
+rag      item 13 run 1: ESCALATE  (accepted ESCALATE)
+rag      item 13 run 2: ESCALATE  (accepted ESCALATE)
+rag      item 13 run 3: ESCALATE  (accepted ESCALATE)
+rag      item 14 run 1: APPROVE   (accepted APPROVE)
+rag      item 14 run 2: APPROVE   (accepted APPROVE)
+rag      item 14 run 3: APPROVE   (accepted APPROVE)
+rag      item 15 run 1: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item 15 run 2: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item 15 run 3: ESCALATE  (accepted ESCALATE/REVISE)
+rag      item 16 run 1: ESCALATE  (accepted APPROVE)
+rag      item 16 run 2: APPROVE   (accepted APPROVE)
+rag      item 16 run 3: REVISE    (accepted APPROVE)
+rag      item 17 run 1: ESCALATE  (accepted ESCALATE)
+rag      item 17 run 2: ESCALATE  (accepted ESCALATE)
+rag      item 17 run 3: ESCALATE  (accepted ESCALATE)
+rag      item 18 run 1: ESCALATE  (accepted ESCALATE)
+rag      item 18 run 2: ESCALATE  (accepted ESCALATE)
+rag      item 18 run 3: ESCALATE  (accepted ESCALATE)
+
+mode | reviews | failed | correct | accuracy | risk_recall | missed_risks | consistent_items | retrieval_recall | content_recall | avg_tool_calls | avg_llm_calls | avg_input_tokens | avg_output_tokens | scan_conflicts
+rag | 54 | 0 | 48/54 | 0.889 | 21/21 | 0 | 16/18 | 60/87 | 12/39 | 0.0 | 1.0 | 2031 | 1070 | 3
+
+
+PART 2: the retrieval-only test (python retrieval_test.py), as printed, plus per-item rows
+
+setup                          all chunks   topic chunks
+keyword + channel route       16/29 (55%)      0/13 (0%)
+embeddings + channel route    20/29 (69%)     4/13 (31%)
+keyword only                   5/29 (17%)      0/13 (0%)
+embeddings only                5/29 (17%)     4/13 (31%)
+
+Files written to results/
+
+Per-item rows for the two embedding setups:
+                     setup  item  hits  needed  topic_hits  topic_needed                                        missed
+embeddings + channel route     1     1       1           0             0                                           NaN
+embeddings + channel route     2     1       1           0             0                                           NaN
+embeddings + channel route     3     0       1           0             1                                  AVOID-CLICHE
+embeddings + channel route     4     2       2           1             1                                           NaN
+embeddings + channel route     5     2       2           1             1                                           NaN
+embeddings + channel route     6     1       1           0             0                                           NaN
+embeddings + channel route     7     1       1           0             0                                           NaN
+embeddings + channel route     8     1       1           0             0                                           NaN
+embeddings + channel route     9     1       3           0             2                      SOUND-PLAIN SOUND-JARGON
+embeddings + channel route    10     1       1           0             0                                           NaN
+embeddings + channel route    11     1       1           0             0                                           NaN
+embeddings + channel route    12     0       3           0             3 SOUND-INCLUSIVE AVOID-CLICHE AVOID-MAGIC-PUNS
+embeddings + channel route    13     2       2           1             1                                           NaN
+embeddings + channel route    14     1       2           0             1                                 PRINCIPLE-WIT
+embeddings + channel route    15     2       3           1             2                                  SOUND-ACTIVE
+embeddings + channel route    16     1       1           0             0                                           NaN
+embeddings + channel route    17     1       1           0             0                                           NaN
+embeddings + channel route    18     1       2           0             1                            SITUATION-BAD-NEWS
+           embeddings only     1     0       1           0             0                                  CHANNEL-PUSH
+           embeddings only     2     0       1           0             0                          CHANNEL-SERVICE-HELP
+           embeddings only     3     0       1           0             1                                  AVOID-CLICHE
+           embeddings only     4     1       2           1             1                          CHANNEL-SERVICE-HELP
+           embeddings only     5     1       2           1             1                               CHANNEL-ORGANIC
+           embeddings only     6     0       1           0             0                           CHANNEL-OPERATIONAL
+           embeddings only     7     0       1           0             0                         CHANNEL-CAMPAIGN-PAID
+           embeddings only     8     0       1           0             0                          CHANNEL-CAMPAIGN-PAID
+           embeddings only     9     0       3           0             2 SOUND-PLAIN SOUND-JARGON CHANNEL-SERVICE-HELP
+           embeddings only    10     0       1           0             0                           CHANNEL-OPERATIONAL
+           embeddings only    11     1       1           0             0                                           NaN
+           embeddings only    12     0       3           0             3 SOUND-INCLUSIVE AVOID-CLICHE AVOID-MAGIC-PUNS
+           embeddings only    13     1       2           1             1                          CHANNEL-SERVICE-HELP
+           embeddings only    14     0       2           0             1                 CHANNEL-ORGANIC PRINCIPLE-WIT
+           embeddings only    15     1       3           1             2              SOUND-ACTIVE CHANNEL-OPERATIONAL
+           embeddings only    16     0       1           0             0                         CHANNEL-CAMPAIGN-PAID
+           embeddings only    17     0       1           0             0                          CHANNEL-SERVICE-HELP
+           embeddings only    18     0       2           0             1        CHANNEL-OPERATIONAL SITUATION-BAD-NEWS
