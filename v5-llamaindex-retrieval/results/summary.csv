@@ -1,0 +1,2 @@
+mode,reviews,failed,correct,accuracy,risk_recall,missed_risks,consistent_items,retrieval_recall,content_recall,avg_tool_calls,avg_llm_calls,avg_input_tokens,avg_output_tokens,scan_conflicts
+rag,54,0,48/54,0.889,21/21,0,16/18,60/87,12/39,0.0,1.0,2031,1070,3
