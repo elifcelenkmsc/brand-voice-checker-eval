@@ -1,8 +1,8 @@
-# Brand Voice Checker v3 to v6: Retrieval, Tool Use, Multi-Agent Orchestration, Embeddings and LangChain
+# Brand Voice Checker v3 to v7: Retrieval, Tool Use, Multi-Agent Orchestration, Embeddings, LangChain and Semantic Kernel
 
 ## Summary
 
-None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost, a LlamaIndex embedding version found more of the guidance without changing accuracy, and rebuilding the agent on LangChain gave the same results as calling the API directly.
+None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost, a LlamaIndex embedding version found more of the guidance without changing accuracy, and rebuilding the agent on LangChain and on Semantic Kernel gave the same results as calling the API directly.
 
 ## What I added
 
@@ -111,6 +111,23 @@ I ran the agent design on the same 18 items three times each, 54 reviews, on the
 | Cost of the 54 reviews | $1.47 | $1.47 |
 
 The only wrong verdict was item 9, in all three runs, as in every other design. The one extra chunk surfaced and the 2% rise in input tokens are the size of run-to-run variation. This is a test of the integration, not evidence that LangChain makes the checker better, and I ran only the agent design through it. The code and results are in the `v6-langchain` folder of the GitHub repo.
+
+## Version 7: the agent rebuilt on Semantic Kernel
+
+Rebuilding the tool-using agent on Microsoft Semantic Kernel also gave the same results as calling the API directly. Again I kept the test items, review rules, keyword retriever, tools and scoring from version 3 and changed the plumbing. Semantic Kernel supplies the kernel, its Claude connector, the four tools as a plugin of kernel functions, the chat history and the automatic tool-calling loop, with a filter that stops the loop as soon as the model submits its review. This version does not use LangChain, LangGraph or LlamaIndex. Two small differences come from how Semantic Kernel describes tools: tool names carry a plugin prefix, and the score limits of 1 to 5 are not part of the tool definition. I checked offline that the request it sends has the same shape as version 3's.
+
+I ran the agent design on the same 18 items three times each, 54 reviews, on the same model with the same scoring.
+
+|  | Agent, direct API (v3) | Agent, Semantic Kernel (v7) |
+| --- | --- | --- |
+| Correct verdicts | 51/54 (94%) | 51/54 (94%) |
+| Risky items escalated | 21/21 | 21/21 |
+| Items with the same verdict in all 3 runs | 18/18 | 18/18 |
+| Guideline chunks surfaced | 75/87 (86%) | 72/87 (83%) |
+| Average input tokens per review | 7,322 | 7,186 |
+| Cost of the 54 reviews | $1.47 | $1.48 |
+
+The only wrong verdict was item 9, in all three runs, as in every other design. Semantic Kernel's run surfaced three fewer guideline chunks, which is within the variation I saw between repeat runs of other designs, so I do not read a cause into it. As with LangChain, this is a test of the integration, not evidence that the framework improves the checker, and I ran only the agent design through it. The code and results are in the `v7-semantic-kernel` folder of the GitHub repo.
 
 ## Limitations
 
