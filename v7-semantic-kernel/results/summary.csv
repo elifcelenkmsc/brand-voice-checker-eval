@@ -1,0 +1,2 @@
+mode,reviews,failed,correct,accuracy,risk_recall,missed_risks,consistent_items,retrieval_recall,content_recall,avg_tool_calls,avg_llm_calls,avg_input_tokens,avg_output_tokens,scan_conflicts
+agent,54,0,51/54,0.944,21/21,0,18/18,72/87,24/39,5.67,2.43,7186,1310,3
