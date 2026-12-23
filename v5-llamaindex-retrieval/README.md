@@ -19,35 +19,40 @@ chunks I judged relevant before running anything? Four chunks per item.
 | Keyword search only | 5/29 (17%) | 0/13 (0%) |
 | Embedding search only | 5/29 (17%) | 4/13 (31%) |
 
-**2. Full review, 54 reviews** (18 items x 3 runs, `claude-sonnet-5-5`).
+**2. Full review, 54 reviews** (18 items x 3 runs, `claude-sonnet-5-5`). I ran the 54 reviews
+twice with the same command, because the per-review file from the first run was lost when Colab
+disconnected (see Limitations).
 
-| | RAG, keyword (v3) | RAG, embeddings (v5) |
-|---|---|---|
-| Correct verdicts | 48/54 (89%) | 48/54 (89%) |
-| Risky items escalated | 21/21 | 21/21 |
-| Items with the same verdict in all 3 runs | 18/18 | 16/18 |
-| Items correct in all 3 runs | 16/18 | 15/18 |
-| Guideline chunks surfaced | 48/87 (55%) | 60/87 (69%) |
-| Topic chunks surfaced | 0/39 | 12/39 (31%) |
-| Average input tokens per review | 1,950 | 2,031 |
-| Average output tokens per review | 1,018 | 1,070 |
-| Cost of the 54 reviews at list prices* | $0.76 | $0.80 |
+| | RAG, keyword (v3) | RAG, embeddings (v5, run 1) | RAG, embeddings (v5, run 2) |
+|---|---|---|---|
+| Correct verdicts | 48/54 (89%) | 48/54 (89%) | 48/54 (89%) |
+| Risky items escalated | 21/21 | 21/21 | 21/21 |
+| Items with the same verdict in all 3 runs | 18/18 | 16/18 | 17/18 |
+| Items correct in all 3 runs | 16/18 | 15/18 | 16/18 |
+| Guideline chunks surfaced | 48/87 (55%) | 60/87 (69%) | 60/87 (69%) |
+| Topic chunks surfaced | 0/39 | 12/39 (31%) | 12/39 (31%) |
+| Average input tokens per review | 1,950 | 2,031 | 2,031 |
+| Average output tokens per review | 1,018 | 1,070 | 1,044 |
+| Cost of the 54 reviews at list prices* | $0.76 | $0.80 | $0.78 |
 
 *Measured tokens at $2 per million input and $10 per million output tokens.
 
 - Embeddings found more of the guidance: topic chunks went from 0% to 31%, all chunks from 55%
-  to 69%. Accuracy did not move, and no risky item was missed.
-- The wrong verdicts were item 9 in all 3 runs (as in every design), item 16 in 2 runs and
-  item 12 in 1 run. Items 16 and 12 are the borderline items that separated the designs in
-  version 3, so I treat the designs as level on accuracy.
+  to 69%. Accuracy did not move: 48/54 in both runs, the same as keyword RAG, and no risky item
+  was missed in either run.
+- The wrong verdicts were on items 9, 16 and 12. Run 1: item 9 in all 3 runs, item 16 in 2 and
+  item 12 in 1. Run 2: item 9 in all 3 runs and item 16 in all 3. Item 9 is wrong in every design.
+  Items 16 and 12 are the borderline items that separated the designs in version 3, so I treat
+  the designs as level on accuracy.
 - Embeddings found the situation guidance (apologising when at fault, money worries, not at
   fault) and missed the style guidance (clichés, jargon, plain words, inclusive language, puns).
   Item 12 missed all three of its style chunks. The copy does not describe its own style
   faults, so searching on the copy does not surface them.
 - Channel guidance came from the routing, not the search. Without the route, embeddings found
   the right channel chunk for 1 of the 16 items that need one.
-- Two items gave different verdicts across runs (12 and 16), against none in version 3's
-  keyword RAG. I cannot separate that from run-to-run variation on 18 items.
+- Verdicts varied between runs more than in version 3's keyword RAG: 16/18 and 17/18 items
+  gave the same verdict in all 3 runs, against 18/18. Item 16 varied in both runs and item 12 in
+  the first. I cannot separate that from run-to-run variation on 18 items.
 - Retrieval quality was not the limit here. The risk rules stay in every prompt, so better
   retrieval changed what the model could see, not what it decided.
 
@@ -77,18 +82,20 @@ did not run that.
 
 ## Files in `results/`
 
-- `summary.csv`: the summary row printed at the end of the 54-review run.
-- `run_output.txt`: everything the two tests printed. Part 1 has the verdict for every review.
-  Part 2 has the retrieval-only table and the per-item rows for the embedding setups.
+- `summary.csv`: one row per 54-review run. Run 1 is copied from the summary printed at the end
+  of the run; run 2 is the file the code wrote.
+- `results.csv`: every review from run 2.
+- `run_output.txt`: what run 1 and the retrieval-only test printed. Part 1 has the verdict for
+  every review in run 1. Part 2 has the retrieval-only table and the per-item rows for the
+  embedding setups.
 
 ## Limitations
 
 - 18 invented items, one labeller, one model, one embedding model, one setting of four chunks.
   Repeat runs add consistency, not independence.
 - The relevant-chunk list is my own judgement, written after I had seen the corpus.
-- The per-review file (`results.csv`) and agent traces from the 54-review run were lost when the
-  Colab session disconnected before I downloaded them. The verdicts are in `run_output.txt` and the
-  averages are in `summary.csv`, copied from the printed output. Token counts per review are not
-  available, so the cost is calculated from the printed averages. Rerunning the command above
-  regenerates every file.
+- The per-review file and agent traces from run 1 were lost when the Colab session disconnected
+  before I downloaded them. Run 1's verdicts are in `run_output.txt` and its averages are in
+  `summary.csv`, copied from the printed output. I reran the same command to get a complete
+  file (run 2). Run 1's cost is calculated from its printed averages.
 - The agent mode with embedding search was not run.
