@@ -1,6 +1,6 @@
 # Brand Voice Checker: multi-model evaluation
 
-Full write-up of versions 3 to 6 (retrieval, tool use, LangGraph multi-agent, LlamaIndex embeddings and LangChain): [WRITEUP.md](WRITEUP.md)
+Full write-up of versions 3 to 7 (retrieval, tool use, LangGraph multi-agent, LlamaIndex embeddings, LangChain and Semantic Kernel): [WRITEUP.md](WRITEUP.md)
 
 An automated test of an AI brand-review assistant for a UK bank, built as part of my AI strategy portfolio.
 
