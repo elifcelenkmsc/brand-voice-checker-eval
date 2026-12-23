@@ -1,0 +1,2 @@
+semantic-kernel[anthropic]>=1.48
+anthropic>=0.40
