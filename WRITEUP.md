@@ -77,23 +77,23 @@ The safety gate fired 0 times in 54 reviews, because the orchestrator escalated 
 
 Better retrieval found more of the guidance but did not change accuracy. I replaced the keyword retriever with a LlamaIndex vector index over the same 23 chunks, using a small local embedding model (`BAAI/bge-small-en-v1.5`), and left everything else as in version 3. The model calls still go through the Anthropic API directly, and LlamaIndex only does the indexing and retrieval. In a retrieval-only test with no model calls, embeddings found 4 of the 13 topic chunks and keywords found none.
 
-I then ran the same 18 items three times each, 54 reviews, on the same model with the same scoring.
+I then ran the same 18 items three times each, 54 reviews, on the same model with the same scoring. I ran it twice, because the per-review file from the first run was lost.
 
-|  | RAG, keyword (v3) | RAG, embeddings (v5) |
-| --- | --- | --- |
-| Correct verdicts | 48/54 (89%) | 48/54 (89%) |
-| Risky items escalated | 21/21 | 21/21 |
-| Items with the same verdict in all 3 runs | 18/18 | 16/18 |
-| Guideline chunks surfaced | 48/87 (55%) | 60/87 (69%) |
-| Topic chunks surfaced | 0/39 | 12/39 (31%) |
-| Average input tokens per review | 1,950 | 2,031 |
-| Cost of the 54 reviews | $0.76 | $0.80 |
+|  | RAG, keyword (v3) | RAG, embeddings (v5, run 1) | RAG, embeddings (v5, run 2) |
+| --- | --- | --- | --- |
+| Correct verdicts | 48/54 (89%) | 48/54 (89%) | 48/54 (89%) |
+| Risky items escalated | 21/21 | 21/21 | 21/21 |
+| Items with the same verdict in all 3 runs | 18/18 | 16/18 | 17/18 |
+| Guideline chunks surfaced | 48/87 (55%) | 60/87 (69%) | 60/87 (69%) |
+| Topic chunks surfaced | 0/39 | 12/39 (31%) | 12/39 (31%) |
+| Average input tokens per review | 1,950 | 2,031 | 2,031 |
+| Cost of the 54 reviews | $0.76 | $0.80 | $0.78 |
 
 Embeddings found the situation guidance, such as apologising when at fault and money worries, and missed the style guidance, such as clichés, jargon and inclusive language. The copy does not describe its own style faults, so searching on the copy does not surface them. Channel guidance still came from routing: without it, embeddings found the right channel chunk for 1 of the 16 items that need one.
 
-Accuracy stayed at 89% and no risky item was missed. The wrong verdicts were item 9 in all three runs, item 16 in two and item 12 in one, the same borderline items as before. Two items gave different verdicts across runs, against none for keyword RAG, which I cannot separate from run-to-run variation.
+Accuracy stayed at 89% in both runs and no risky item was missed. The wrong verdicts were on item 9 in every run, item 16 (two reviews in the first run, three in the second) and item 12 (one review in the first run), the same borderline items as before. Verdicts varied between runs more than for keyword RAG, with 16 and 17 of 18 items consistent against 18 of 18, which I cannot separate from run-to-run variation.
 
-Retrieval was not what limited the checker, because the risk rules stay in every prompt. The per-review file from this run was lost when the notebook session disconnected, so the numbers come from the printed output, which is saved in the `v5-llamaindex-retrieval` folder of the GitHub repo.
+Retrieval was not what limited the checker, because the risk rules stay in every prompt. The per-review file from the first run was lost when the notebook session disconnected, so its numbers come from the printed output. Both runs are saved in the `v5-llamaindex-retrieval` folder of the GitHub repo.
 
 ## Limitations
 
