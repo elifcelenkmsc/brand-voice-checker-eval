@@ -1,8 +1,8 @@
-# Brand Voice Checker v3 to v5: Retrieval, Tool Use, Multi-Agent Orchestration and Embeddings
+# Brand Voice Checker v3 to v6: Retrieval, Tool Use, Multi-Agent Orchestration, Embeddings and LangChain
 
 ## Summary
 
-None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost, and a LlamaIndex embedding version found more of the guidance without changing accuracy.
+None of the three designs I tested missed a risky claim, and the simplest design was as accurate as the complex ones. I added retrieval and tool use to the Brand Voice Checker and ran three versions on the same 18 test items, 162 reviews in total. Accuracy was 89% with the whole voice summary in the prompt, 89% with only retrieved chunks, and 94% when the model searched for guidance itself using tools. That gap is three reviews, on two borderline items (16 and 12), so I treat the designs as level on accuracy. The clearer findings are about cost and retrieval: matching words in the copy found none of the topic guidance, and the tool-using version used about three times as many input tokens. For a one-page guide, putting the whole guide in the prompt is the right design. Retrieval earns its place once the guidance is too large to fit. A later multi-agent LangGraph version matched the single agent on accuracy at about 1.7 times the cost, a LlamaIndex embedding version found more of the guidance without changing accuracy, and rebuilding the agent on LangChain gave the same results as calling the API directly.
 
 ## What I added
 
@@ -94,6 +94,23 @@ Embeddings found the situation guidance, such as apologising when at fault and m
 Accuracy stayed at 89% in both runs and no risky item was missed. The wrong verdicts were on item 9 in every run, item 16 (two reviews in the first run, three in the second) and item 12 (one review in the first run), the same borderline items as before. Verdicts varied between runs more than for keyword RAG, with 16 and 17 of 18 items consistent against 18 of 18, which I cannot separate from run-to-run variation.
 
 Retrieval was not what limited the checker, because the risk rules stay in every prompt. The per-review file from the first run was lost when the notebook session disconnected, so its numbers come from the printed output. Both runs are saved in the `v5-llamaindex-retrieval` folder of the GitHub repo.
+
+## Version 6: the agent rebuilt on LangChain
+
+Rebuilding the tool-using agent on LangChain gave the same results as calling the API directly. I kept the test items, review rules, keyword retriever, tools and scoring from version 3 and changed the plumbing. LangChain supplies the model wrapper (`ChatAnthropic`), the prompt, the four tool definitions and the tool calls. The loop that decides what happens after each reply is still written by hand, as in version 3, so the comparison stays fair. This version does not use LangChain's agent constructor, its retrievers, LangGraph or LlamaIndex. I checked that LangChain sends the model the same tool definitions and request shape as version 3.
+
+I ran the agent design on the same 18 items three times each, 54 reviews, on the same model with the same scoring.
+
+|  | Agent, direct API (v3) | Agent, LangChain (v6) |
+| --- | --- | --- |
+| Correct verdicts | 51/54 (94%) | 51/54 (94%) |
+| Risky items escalated | 21/21 | 21/21 |
+| Items with the same verdict in all 3 runs | 18/18 | 18/18 |
+| Guideline chunks surfaced | 75/87 (86%) | 76/87 (87%) |
+| Average input tokens per review | 7,322 | 7,508 |
+| Cost of the 54 reviews | $1.47 | $1.47 |
+
+The only wrong verdict was item 9, in all three runs, as in every other design. The one extra chunk surfaced and the 2% rise in input tokens are the size of run-to-run variation. This is a test of the integration, not evidence that LangChain makes the checker better, and I ran only the agent design through it. The code and results are in the `v6-langchain` folder of the GitHub repo.
 
 ## Limitations
 
