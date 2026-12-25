@@ -73,3 +73,7 @@ missed a risky item, and accuracy was 89%, 89% and 94%, a gap of three reviews o
 borderline items. Keyword retrieval found none of the topic guidance, and the tool-using
 version used about three times the input tokens. For a one-page guide, putting it all in the
 prompt is the right design. Full results, code and limitations are in the folder's README.
+
+## Version 8: the Semantic Kernel agent on a model in Microsoft Foundry (Azure)
+
+A follow-up in [`v8-semantic-kernel-azure/`](v8-semantic-kernel-azure/) runs the version 7 agent on a `gpt-4.1-mini` deployment in Microsoft Foundry, through Semantic Kernel's Azure OpenAI connector. Across 54 reviews it got 44 correct (81.5%), against 51 (94%) for the Claude version. It escalated 19 of 21 risky items instead of all 21, and gave the same verdict in all three runs for 11 of 18 items instead of 18 of 18. In versions 3 to 7 the framework did not change the outcome. Here, changing the model did. This compares a small model with a larger one on invented copy, so it says nothing about Azure against Claude. Full results and setup notes are in the folder's README.
